@@ -1,0 +1,430 @@
+<style>
+/* -------------------------------------------------------------------
+| 1. GLOBAL & FONT SETUP
+| ------------------------------------------------------------------- */
+
+:root {
+    /* Color Palette */
+    --cream: #F1EBE5;
+    --beige: #D7C5B2;
+    --tan: #CAB299;
+    --light: #E4D8CC;
+    --brown: #BD9F7F;
+    --text: #3a2f28;
+    --dark-brown: #4b3a2d;
+    --shadow: rgba(0,0,0,0.25);
+    
+    /* MODIFIED: Harmonized Glow Color (Deep Amber/Brown Shade) */
+    --glow-color: #C8784F; 
+    
+    /* Spacing & Consistency Variables (Used from Head to Footer) */
+    --section-margin-v: 4rem; 
+    --section-padding-v: 3rem; 
+    --content-padding: 1.5rem; 
+    --border-radius-lg: 20px;
+
+    /* Glass Effect Variables */
+    --glass-background: rgba(255, 255, 255, 0.6); 
+    --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    --control-bg: rgba(255, 255, 255, 0.8);
+    --control-border: var(--tan);
+}
+
+/* Base Body Styles */
+body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400; 
+    background-color: var(--cream);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+}
+
+/* Dark Mode Overrides */
+.dark {
+    background-color:#1e1e1e;
+    color:#eee;
+}
+.dark .section { background-color:#2c2c2c; color:#eee; }
+.dark nav { 
+    /* Dark mode glass effect */
+    background: rgba(0, 0, 0, 0.4); 
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.05); 
+    border-color: transparent !important; 
+}
+.dark nav a { color: #eee; }
+.dark nav a:hover { 
+    color: var(--glow-color); 
+    text-shadow: 0 0 5px var(--glow-color);
+}
+/* Dark mode control styling */
+.dark #languageSelect, .dark #darkModeToggle {
+    background-color: rgba(44, 44, 44, 0.9); 
+    color: #eee;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.dark #languageSelect:hover, .dark #darkModeToggle:hover {
+    background-color: #333;
+    border-color: var(--glow-color);
+}
+.dark footer { background-color:#333; color:#fff; }
+
+
+/* -------------------------------------------------------------------
+| 2. NAV BAR (ADVANCED GLASS EFFECT & BROWN GLOW)
+| ------------------------------------------------------------------- */
+
+nav {
+    position:fixed;
+    top:0;
+    /* FIX: Center the navigation bar container itself on wide screens */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1000px; /* Limit max width for a cleaner look */
+    width: 95%; /* Use 95% of parent/max-width */
+    
+    /* GLASS EFFECT */
+    background: var(--glass-background);
+    backdrop-filter: blur(10px); 
+    box-shadow: var(--glass-shadow); 
+    z-index:1000;
+    padding:0.8rem var(--content-padding); 
+    border-radius:0 0 15px 15px;
+    /* Use flex for internal layout (links & controls) */
+    display:flex; 
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+    border: none; 
+}
+
+/* CRITICAL FIX: Center the actual list of links for Desktop view */
+nav ul {
+    display:flex;
+    flex-wrap:wrap;
+    list-style:none;
+    padding:0;
+    gap:1.5rem;
+    
+    /* FIX: Push links to the center */
+    margin: 0 auto; 
+    
+    /* Ensure list fills most of the space between menu toggle and controls */
+    width: 90%;
+    justify-content: center;
+}
+
+/* Thin and Small Font Styling */
+nav a {
+    color: var(--dark-brown);
+    font-weight: 300; /* Thin Font Weight */
+    font-size: 0.9em; 
+    text-decoration:none;
+    position:relative;
+    transition: color 0.3s, text-shadow 0.3s;
+    padding: 0.2rem 0; 
+}
+
+/* BROWN GLOW on Links */
+nav a:hover, nav a.active { 
+    color: var(--glow-color); 
+    text-shadow: 0 0 4px var(--glow-color), 0 0 8px rgba(200, 120, 79, 0.5); 
+}
+
+/* BROWN GLOW Underline */
+nav a::after {
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px; /* Thinner underline */
+    background-color:var(--glow-color);
+    border-radius:2px;
+    transition:0.3s;
+    box-shadow: none; 
+}
+
+nav a:hover::after, nav a.active::after { 
+    width:100%;
+    box-shadow: 0 0 4px var(--glow-color), 0 0 8px rgba(200, 120, 79, 0.8);
+}
+
+/* ADVANCED CONTROL STYLING (Language Selector and Dark Mode Toggle) */
+nav > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#languageSelect, #darkModeToggle {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.85em;
+    font-weight: 400;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease, border-color 0.4s ease;
+    background-color: var(--control-bg);
+    color: var(--dark-brown);
+    appearance: none; 
+}
+
+#languageSelect {
+    min-width: 100px;
+}
+
+#darkModeToggle {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    font-size: 1.1em; 
+}
+
+#languageSelect:hover, #darkModeToggle:hover {
+    background-color: var(--light);
+    border-color: var(--glow-color); 
+}
+
+.menu-toggle {
+    display:none;
+    font-size:1.5rem;
+    cursor:pointer;
+}
+
+
+/* -------------------------------------------------------------------
+| 3. HERO SECTION (HEADER) & PROFILE PICTURE LED
+| ------------------------------------------------------------------- */
+
+.hero {
+    text-align:center;
+    background: linear-gradient(135deg,var(--brown),var(--tan));
+    color:#fff;
+    padding:6rem var(--content-padding) 5rem;
+    position:relative;
+    overflow:hidden;
+    border-bottom-left-radius:25px;
+    border-bottom-right-radius:25px;
+    box-shadow:0 12px 30px var(--shadow);
+}
+.hero::before {
+    content:"";
+    position:absolute;
+    top:-20%;
+    left:-20%;
+    width:140%;
+    height:140%;
+    background:radial-gradient(circle at center,rgba(255,255,255,0.15),transparent 70%);
+    transform:rotate(45deg);
+}
+
+/* Profile Pic with Brown Glow Effect */
+.profile-pic {
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:4px solid #fff;
+    object-fit:cover;
+    margin-bottom:1rem;
+    /* Base Shadow - white inner border + light soft shadow */
+    box-shadow: 0 0 0 4px #fff, 0 8px 25px var(--shadow); 
+    transition:0.3s;
+}
+
+.profile-pic:hover { 
+    transform: scale(1.05) rotate(-2deg); 
+    /* The main harmonized brown glow effect */
+    box-shadow: 
+        0 0 0 4px #fff, 
+        0 0 15px 5px var(--glow-color), 
+        0 0 30px 10px rgba(200, 120, 79, 0.8), 
+        0 0 50px 15px rgba(200, 120, 79, 0.4); 
+}
+
+.hero h1 { 
+    font-size:2.5rem; 
+    letter-spacing:1px; 
+    margin-bottom:0.5rem; 
+    text-shadow:1px 1px 5px rgba(0,0,0,0.3);
+}
+.subtitle { 
+    font-size:1.1rem; 
+    font-weight:400; 
+    opacity:0.9; 
+    margin-bottom:1rem; 
+    animation:subtitleFade 2s ease-in-out infinite alternate; 
+}
+@keyframes subtitleFade {0%{opacity:0.7;transform:translateY(0px);}100%{opacity:1;transform:translateY(5px);}}
+
+
+/* -------------------------------------------------------------------
+| 4. SECTION STYLING (CONSISTENT MARGIN/PADDING)
+| ------------------------------------------------------------------- */
+
+.section {
+    background-color:var(--light);
+    margin: var(--section-margin-v) auto; /* Consistent Vertical Margin */
+    padding: var(--section-padding-v) 2rem; /* Consistent Vertical Padding */
+    border-radius: var(--border-radius-lg);
+    max-width:950px;
+    box-shadow:0 12px 35px var(--shadow);
+    transition:0.3s;
+    text-align:justify;
+}
+.section:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 40px var(--shadow);
+}
+.section h2 {
+    color:var(--brown);
+    text-align:center;
+    border-bottom:3px solid var(--tan);
+    display:inline-block;
+    padding-bottom:0.4rem;
+    margin-bottom: var(--content-padding); /* Consistent margin below title */
+    font-size:1.8rem;
+}
+
+
+/* -------------------------------------------------------------------
+| 5. CONTENT CARDS & GRIDS (CONSISTENT PADDING)
+| ------------------------------------------------------------------- */
+
+.timeline { display:flex; flex-direction:column; gap: var(--content-padding); } 
+.timeline-item { position:relative; padding-left:2rem; } 
+.timeline-item .circle { width:16px; height:16px; background-color:var(--brown); border-radius:50%; position:absolute; left:0; top:5px; box-shadow:0 2px 8px var(--shadow); } 
+
+.experience-grid { display:grid; gap: var(--content-padding); } 
+.exp-card { 
+    background:var(--beige); 
+    padding:var(--content-padding); /* Consistent card padding */
+    border-radius: var(--border-radius-lg); 
+    box-shadow:0 10px 30px var(--shadow); 
+    transition:0.3s; 
+} 
+.exp-card:hover { transform:translateY(-8px); box-shadow:0 15px 40px var(--shadow); } 
+.exp-card h3 { color:var(--brown); } 
+.exp-card ul { 
+    padding-left: var(--content-padding); 
+    margin-top: 0.5rem;
+}
+
+.skills-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; text-align:center; } 
+.skills-list span { 
+    background-color:var(--beige); 
+    padding:12px 15px; 
+    border-radius:15px; 
+    font-weight:600; 
+    transition:0.3s; 
+    box-shadow:0 6px 15px var(--shadow); 
+} 
+.skills-list span:hover { background-color:var(--tan); color:white; transform:translateY(-5px) scale(1.05); } 
+
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:var(--content-padding); justify-items:center; } 
+.tools-grid img { 
+    width:90px;height:90px;
+    object-fit:contain;
+    background-color:var(--cream);
+    border:2px solid var(--brown);
+    border-radius: var(--border-radius-lg);
+    padding:10px;
+    box-shadow:0 6px 20px var(--shadow); 
+    transition:0.3s; 
+} 
+.tools-grid img:hover { transform:scale(1.15); box-shadow:0 15px 40px var(--shadow); border-color:var(--tan); } 
+
+.testimonial-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:var(--content-padding); overflow:hidden; position:relative; } 
+.testimonial { 
+    background-color:var(--beige); 
+    border-radius: var(--border-radius-lg); 
+    padding:var(--content-padding); 
+    font-style:italic; 
+    transition:0.3s; 
+    display:none; 
+} 
+.testimonial.active { display:block; transform:scale(1); } 
+.testimonial:hover { transform:translateY(-6px) scale(1.02); box-shadow:0 18px 45px var(--shadow); }
+
+
+/* -------------------------------------------------------------------
+| 6. FOOTER (CONSISTENT MARGIN/PADDING)
+| ------------------------------------------------------------------- */
+
+footer {
+    background-color:var(--tan);
+    color:white;
+    text-align:center;
+    padding: 2.5rem var(--content-padding); 
+    margin-top: var(--section-margin-v); /* Consistent margin above footer */
+    border-top-left-radius:30px;
+    border-top-right-radius:30px; 
+    box-shadow:0 -8px 25px var(--shadow);
+}
+footer h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+footer a {
+    color:#fff;
+    text-decoration:underline;
+    margin:0 8px;
+    font-weight:500;
+}
+footer a:hover {
+    color:var(--light);
+}
+
+
+/* -------------------------------------------------------------------
+| 7. RESPONSIVE DESIGN
+| ------------------------------------------------------------------- */
+
+@media(max-width:768px){ 
+    /* Reset the nav centering for mobile/small screens */
+    nav {
+        left: 0;
+        transform: none;
+        max-width: none;
+        width: 100%;
+        padding: 0.6rem var(--content-padding);
+    }
+    
+    /* Ensure the link list is NOT centered on mobile, but aligns left in the dropdown */
+    nav ul {
+        margin: 0; /* Remove auto margins */
+        width: auto;
+        justify-content: flex-start;
+    }
+    
+    /* Reduce vertical section margin for smaller screens */
+    .section {
+        margin: calc(var(--section-margin-v) / 2) auto; 
+    }
+    .hero {
+        padding-top: 8rem; 
+    }
+
+    
+    /* Control Group needs JavaScript to be properly placed inside the mobile menu */
+    nav > div {
+        display: none; 
+    }
+    
+    nav ul.active { 
+        display:flex; 
+        flex-direction: column; 
+        align-items: flex-start;
+        background: rgba(255,255,255,0.95); /* Ensure transparency is correct for glass look */
+        border-top: 1px solid var(--tan);
+        padding-top: 1rem;
+    } 
+    
+    .menu-toggle{ display:block; } 
+}
+</style>

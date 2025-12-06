@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karyll Lloise C. Quiñones | Virtual Assistant Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        /* -------------------------------------------------------------------
+        | 1. GLOBAL & FONT SETUP
+        | ------------------------------------------------------------------- */
+
+        :root {
+            /* Color Palette */
+            --cream: #F1EBE5;
+            --beige: #D7C5B2;
+            --tan: #CAB299;
+            --light: #E4D8CC;
+            --brown: #BD9F7F;
+            --text: #3a2f28;
+            --dark-brown: #4b3a2d;
+            --shadow: rgba(0,0,0,0.25);
+            
+            /* MODIFIED: Harmonized Glow Color (Deep Amber/Brown Shade) */
+            --glow-color: #C8784F; 
+            --light-glow: rgba(200, 120, 79, 0.7); 
+            
+            /* Spacing & Consistency Variables (Used from Head to Footer) */
+            --section-margin-v: 4rem; 
+            --section-padding-v: 3rem; 
+            --content-padding: 1.5rem; 
+            --border-radius-lg: 20px;
+
+            /* Glass Effect Variables */
+            --glass-background: rgba(255, 255, 255, 0.6); 
+            --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            --control-bg: rgba(255, 255, 255, 0.8);
+            --control-border: var(--tan);
+        }
+
+        /* Base Body Styles */
+        body {
+            font-family: "Poppins", sans-serif;
+            font-weight: 400; 
+            background-color: var(--cream);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            padding-top: 5rem; 
+            border: none !important;
+            outline: none !important;
+            position: relative; /* Added for parallax */
+        }
+
+        /* Dark Mode Overrides */
+        .dark {
+            background-color:#1e1e1e;
+            color:#eee;
+        }
+        .dark .section { background-color:#2c2c2c; color:#eee; }
+        .dark nav { 
+            background: rgba(0, 0, 0, 0.4); 
+            box-shadow: 0 4px 30px rgba(255, 255, 255, 0.05); 
+            border-color: transparent !important; 
+        }
+        .dark nav a { color: #eee; }
+        .dark nav a:hover { 
+            color: var(--glow-color); 
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+        .dark #languageSelect, .dark #darkModeToggle {
+            background-color: rgba(44, 44, 44, 0.9); 
+            color: #eee;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark #languageSelect:hover, .dark #darkModeToggle:hover {
+            background-color: #333;
+            border-color: var(--glow-color);
+        }
+        .dark footer { background-color:#333; color:#fff; }
+        .dark .exp-card { background: #3c3c3c; }
+        .dark .skills-list span { 
+            background-color: #3c3c3c;
+            color: #eee;
+        }
+        /* Dark mode skills hover fix */
+        .dark .skills-list span:hover { 
+            background-color: #4b4b4b; 
+            color: var(--glow-color); 
+            box-shadow: 0 0 15px var(--glow-color); /* Enhanced dark mode glow */
+        }
+
+
+        /* ===================================================================
+        | ANIMATION KEYFRAMES 
+        | =================================================================== */
+        @keyframes subtleLedPulse {
+            0% { box-shadow: 0 0 5px var(--light-glow), 0 0 10px var(--glow-color); }
+            50% { box-shadow: 0 0 8px var(--light-glow), 0 0 15px var(--glow-color); }
+            100% { box-shadow: 0 0 5px var(--light-glow), 0 0 10px var(--glow-color); }
+        }
+        
+        /* New Animation: Holographic Pulse for Skills */
+        @keyframes holographicPulse {
+            0% { transform: scale(1); box-shadow: 0 6px 15px var(--shadow); }
+            50% { transform: scale(1.02); box-shadow: 0 0 10px var(--light-glow), 0 8px 20px var(--shadow); }
+            100% { transform: scale(1); box-shadow: 0 6px 15px var(--shadow); }
+        }
+
+        /* -------------------------------------------------------------------
+        | 2. NAV BAR 
+        | ------------------------------------------------------------------- */
+
+        nav {
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%; 
+            background: var(--glass-background);
+            backdrop-filter: blur(10px); 
+            box-shadow: var(--glass-shadow); 
+            animation: subtleLedPulse 3s infinite alternate ease-in-out; 
+            z-index:1000;
+            padding: 0; 
+            border-radius:0 0 15px 15px;
+            display:block; 
+            transition:0.3s;
+            border: none;
+        }
+        .nav-content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px; 
+            width: 95%; 
+            margin: 0 auto; 
+            padding: 0.8rem var(--content-padding); 
+        }
+        nav ul {
+            display:flex;
+            flex-wrap:wrap;
+            list-style:none;
+            margin: 0 auto; 
+            padding:0;
+            gap:1.5rem;
+            width: auto; 
+            flex-grow: 1; 
+            justify-content: center;
+        }
+        nav a {
+            color: var(--dark-brown);
+            font-weight: 300; 
+            font-size: 0.9em; 
+            text-decoration:none;
+            position:relative;
+            transition: color 0.3s, text-shadow 0.3s;
+            padding: 0.2rem 0; 
+        }
+        nav a:hover, nav a.active { 
+            color: var(--glow-color); 
+            text-shadow: 0 0 4px var(--glow-color), 0 0 8px rgba(200, 120, 79, 0.5); 
+        }
+        nav a::after {
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:-6px;
+            width:0;
+            height:2px; 
+            background-color:var(--glow-color);
+            border-radius:2px;
+            transition:0.3s;
+            box-shadow: none; 
+        }
+        nav a:hover::after, nav a.active::after { 
+            width:100%;
+            box-shadow: 0 0 4px var(--glow-color), 0 0 8px rgba(200, 120, 79, 0.8);
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #languageSelect, #darkModeToggle {
+            font-family: "Poppins", sans-serif;
+            font-size: 0.85em;
+            font-weight: 400;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease, border-color 0.4s ease;
+            background-color: var(--control-bg);
+            color: var(--dark-brown);
+            appearance: none; 
+        }
+        #languageSelect {
+            min-width: 100px;
+        }
+        #darkModeToggle {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            font-size: 1.1em; 
+        }
+        #languageSelect:hover, #darkModeToggle:hover {
+            background-color: var(--light);
+            border-color: var(--glow-color); 
+        }
+        .menu-toggle {
+            display:none;
+            font-size:1.5rem;
+            cursor:pointer;
+        }
+
+
+        /* -------------------------------------------------------------------
+        | 3. HERO SECTION (HEADER) & PROFILE PICTURE LED
+        | ------------------------------------------------------------------- */
+
+        .hero {
+            text-align:center;
+            background: linear-gradient(135deg,var(--brown),var(--tan));
+            color:#fff;
+            padding:6rem var(--content-padding) 5rem;
+            position:relative;
+            overflow:hidden;
+            border-bottom-left-radius:25px;
+            border-bottom-right-radius:25px;
+            box-shadow:0 12px 30px var(--shadow);
+            
+            /* Add transition for JS Parallax */
+            transition: transform 0.1s ease-out; 
+        }
+        .hero::before {
+            content:"";
+            position:absolute;
+            top:-20%;
+            left:-20%;
+            width:140%;
+            height:140%;
+            background:radial-gradient(circle at center,rgba(255,255,255,0.15),transparent 70%);
+            transform:rotate(45deg);
+        }
+
+        /* Profile Pic Container (Position relative for :before) */
+        .profile-pic-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            /* Added for JS Parallax */
+            transition: transform 0.1s ease-out; 
+        }
+
+        /* NEW: Second Animated Ring (Outer Glow) */
+        .profile-pic-container::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border-radius: 50%;
+            border: 1px solid var(--light-glow);
+            z-index: -1;
+            /* Subtle breathing animation for the outer ring */
+            animation: subtleLedPulse 5s infinite ease-in-out;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+        
+        .profile-pic-container:hover::before {
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            opacity: 1;
+            box-shadow: 0 0 20px 5px var(--glow-color);
+        }
+
+        /* Profile Pic with Animated Brown Glow Effect */
+        .profile-pic {
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            border:4px solid #fff;
+            object-fit:cover;
+            
+            /* Initial Shadow: Stronger base glow and the animation */
+            box-shadow: 
+                0 0 0 4px #fff, 
+                0 0 10px 3px var(--glow-color), 
+                0 8px 25px var(--shadow); 
+            
+            transition: box-shadow 0.3s, transform 0.3s;
+            animation: subtleLedPulse 3s infinite alternate ease-in-out; 
+        }
+
+        .profile-pic:hover { 
+            transform: scale(1.05) rotate(-2deg); 
+            /* Enhanced hover glow */
+            box-shadow: 
+                0 0 0 4px #fff, 
+                0 0 18px 7px var(--glow-color), 
+                0 0 40px 15px rgba(200, 120, 79, 0.8), 
+                0 0 50px 15px rgba(200, 120, 79, 0.4); 
+            animation: none; 
+        }
+
+        .hero h1 { 
+            font-size:2.5rem; 
+            letter-spacing:1px; 
+            margin-bottom:0.5rem; 
+            text-shadow:1px 1px 5px rgba(0,0,0,0.3);
+        }
+        .subtitle { 
+            font-size:1.1rem; 
+            font-weight:400; 
+            opacity:0.9; 
+            margin-bottom:1rem; 
+            animation:subtitleFade 2s ease-in-out infinite alternate; 
+        }
+        @keyframes subtitleFade {0%{opacity:0.7;transform:translateY(0px);}100%{opacity:1;transform:translateY(5px);}}
+
+
+        /* -------------------------------------------------------------------
+        | 4. SECTION STYLING (INTERACTIVE)
+        | ------------------------------------------------------------------- */
+
+        .section {
+            background-color:var(--light);
+            margin: var(--section-margin-v) auto; 
+            padding: var(--section-padding-v) 2rem; 
+            border-radius: var(--border-radius-lg);
+            max-width:950px;
+            box-shadow:0 12px 35px var(--shadow);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother, complex transition */
+            text-align:justify;
+
+            border: none !important;
+            outline: none !important;
+        }
+        .section:hover{
+            transform:translateY(-8px) scale(1.005); /* More dramatic lift */
+            box-shadow:0 25px 50px rgba(0,0,0,0.4); /* Stronger shadow on hover */
+        }
+        .section h2 {
+            color:var(--brown);
+            text-align:center;
+            border-bottom:3px solid var(--tan);
+            display:inline-block;
+            padding-bottom:0.4rem;
+            margin-bottom: var(--content-padding); 
+            font-size:1.8rem;
+        }
+
+
+        /* -------------------------------------------------------------------
+        | 5. CONTENT CARDS & GRIDS (INTERACTIVE)
+        | ------------------------------------------------------------------- */
+
+        .timeline { display:flex; flex-direction:column; gap: var(--content-padding); } 
+        .timeline-item { position:relative; padding-left:2rem; } 
+        .timeline-item .circle { width:16px; height:16px; background-color:var(--brown); border-radius:50%; position:absolute; left:0; top:5px; box-shadow:0 2px 8px var(--shadow); } 
+
+        .experience-grid { display:grid; gap: var(--content-padding); } 
+        .exp-card { 
+            background:var(--beige); 
+            padding:var(--content-padding); 
+            border-radius: var(--border-radius-lg); 
+            box-shadow:0 10px 30px var(--shadow); 
+            transition: all 0.3s ease; 
+        } 
+        .exp-card:hover { transform:translateY(-8px); box-shadow:0 15px 40px var(--shadow); } 
+        .exp-card h3 { color:var(--brown); } 
+        .exp-card ul { 
+            padding-left: var(--content-padding); 
+            margin-top: 0.5rem;
+        }
+
+        .skills-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; text-align:center; } 
+        .skills-list span { 
+            background-color:var(--beige); 
+            padding:12px 15px; 
+            border-radius:15px; 
+            font-weight:600; 
+            transition:0.3s; 
+            box-shadow:0 6px 15px var(--shadow); 
+            position: relative; /* For the animation */
+            overflow: hidden;
+            display: block;
+        } 
+        /* NEW: Holographic Pulse on Hover for Skills */
+        .skills-list span:hover { 
+            background-color: var(--tan); 
+            color:white; 
+            transform:translateY(-5px) scale(1.05);
+            /* Activate the animation on hover */
+            animation: holographicPulse 1.5s infinite alternate ease-in-out; 
+            box-shadow: 0 0 15px var(--glow-color); /* Enhanced glow on hover */
+        } 
+
+        .tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:var(--content-padding); justify-items:center; } 
+        .tools-grid img { 
+            width:90px;height:90px;
+            object-fit:contain;
+            background-color:var(--cream);
+            border:2px solid var(--brown);
+            border-radius: var(--border-radius-lg);
+            padding:10px;
+            box-shadow:0 6px 20px var(--shadow); 
+            transition:0.3s; 
+        } 
+        .tools-grid img:hover { transform:scale(1.15); box-shadow:0 15px 40px var(--shadow); border-color:var(--tan); } 
+
+        .testimonial-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:var(--content-padding); overflow:hidden; position:relative; } 
+        .testimonial { 
+            background-color:var(--beige); 
+            border-radius: var(--border-radius-lg); 
+            padding:var(--content-padding); 
+            font-style:italic; 
+            transition:0.3s; 
+            display:none; 
+        } 
+        .testimonial.active { display:block; transform:scale(1); } 
+        .testimonial:hover { transform:translateY(-6px) scale(1.02); box-shadow:0 18px 45px var(--shadow); }
+
+
+        /* -------------------------------------------------------------------
+        | 6. FOOTER (CONSISTENT MARGIN/PADDING)
+        | ------------------------------------------------------------------- */
+
+        footer {
+            background-color:var(--tan);
+            color:white;
+            text-align:center;
+            padding: 2.5rem var(--content-padding); 
+            margin-top: var(--section-margin-v); 
+            border-top-left-radius:30px;
+            border-top-right-radius:30px; 
+            box-shadow:0 -8px 25px var(--shadow);
+        }
+        footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        footer a {
+            color:#fff;
+            text-decoration:underline;
+            margin:0 8px;
+            font-weight:500;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--light-glow); /* Changed to use glow color */
+        }
+        
+        /* NEW: Social Links Hover Glow */
+        .socials a:hover {
+            text-shadow: 0 0 5px #fff, 0 0 10px var(--light-glow);
+        }
+
+
+        /* -------------------------------------------------------------------
+        | 7. RESPONSIVE DESIGN 
+        | ------------------------------------------------------------------- */
+
+        @media(max-width:768px){ 
+            
+            /* Reduced vertical section margin for smaller screens */
+            .section {
+                margin: calc(var(--section-margin-v) / 2) auto; 
+            }
+            .hero {
+                padding-top: 6rem; 
+            }
+            
+            nav {
+                transform: none;
+                max-width: none;
+                animation: none; 
+                display: block; 
+                height: auto;
+            }
+            nav.menu-open {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding-bottom: 1rem; 
+                border-radius: 0 0 20px 20px;
+            }
+            .nav-content-wrapper {
+                position: relative; 
+                width: 100%;
+                max-width: none;
+                padding: 0.6rem var(--content-padding);
+                display: flex; 
+                justify-content: space-between;
+                border-bottom: 1px solid transparent;
+            }
+            nav.menu-open .nav-content-wrapper {
+                 border-bottom: 1px solid var(--tan); 
+            }
+            nav a {
+                font-size: 0.8em; 
+            }
+            .nav-controls {
+                display: none; 
+                position: static; 
+                width: 100%;
+                padding: 0;
+            }
+            nav ul {
+                display: none; 
+                position: static; 
+                width: 100%; 
+                margin-top: 0;
+                padding: 0 1rem;
+                flex-direction: column;
+                gap: 0.5rem; 
+                align-items: flex-start;
+            }
+            nav ul.active { 
+                display:flex; 
+                background: transparent; 
+                border-top: none;
+                height: auto; 
+                overflow-y: visible;
+                padding: 0 2rem; 
+            } 
+            nav ul.active ~ .nav-controls {
+                display: flex; 
+                flex-direction: column; 
+                align-items: flex-start;
+                padding: 1rem 2rem 0; 
+                background: transparent; 
+                width: 100%; 
+                position: static; 
+                z-index: 999; 
+                border-radius: 0;
+                box-shadow: none;
+                gap: 10px;
+            }
+            .menu-toggle{ display:block; } 
+            #languageSelect, #darkModeToggle {
+                width: 100%;
+                box-sizing: border-box;
+                margin-bottom: 0;
+            }
+            #darkModeToggle {
+                height: auto;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero" id="hero-section">
+        <div class="hero-content">
+            <div class="profile-pic-container" id="profile-pic-container">
+                <img src="images/PortfolioProfile.png" alt="Karyll Lloise" class="profile-pic">
+            </div>
+            <h1>Karyll Lloise C. Quiñones</h1>
+            <p class="subtitle">Virtual Assistant | Customer Support | Administrative Professional</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content-wrapper">
+            <div class="menu-toggle">&#9776;</div>
+            
+            <ul>
+                <li><a href="#about" data-translate="About Me">About</a></li>
+                <li><a href="#education" data-translate="Education">Education</a></li>
+                <li><a href="#experience" data-translate="Work Experience">Experience</a></li>
+                <li><a href="#skills" data-translate="Core Skills">Skills</a></li>
+                <li><a href="#tools" data-translate="Tools">Tools</a></li>
+                <li><a href="#achievements" data-translate="Achievements & Certifications">Achievements</a></li>
+                <li><a href="#testimonials" data-translate="Testimonials">Testimonials</a></li>
+                <li><a href="#contact" data-translate="Get in Touch">Contact</a></li>
+            </ul>
+            
+            <div class="nav-controls">
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="zh">Mandarin Chinese</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="th">Thai</option>
+                </select>
+                <button id="darkModeToggle">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="section fade">
+        <h2 data-translate="About Me">About Me</h2>
+        <p data-translate="About Me Text"> I am a highly motivated and results-oriented Virtual Assistant with strong experience in customer service, technical support, and administrative management. My focus is on providing efficient, organized, and detail-driven support to help businesses and entrepreneurs streamline operations and enhance productivity. </p>
+        <p data-translate="About Me Text 2"> I bring a blend of professionalism, time management, and creativity in executing administrative tasks, managing data, handling communications, and using modern business tools. I believe that quality support is the key to business growth and client satisfaction. </p>
+    </section>
+
+    <section id="education" class="section fade">
+        <h2 data-translate="Education">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="circle"></div>
+                <div class="content">
+                    <h3>Maragusan National High School</h3>
+                    <p data-translate="Education Text 1"><strong>STEM — Science, Technology, Engineering, and Mathematics</strong> | 2021–2022</p>
+                    <p data-translate="Education Text 2">Developed critical thinking, problem-solving, and analytical skills, which serve as the foundation for process-driven and technical virtual assistant work.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="circle"></div>
+                <div class="content">
+                    <h3>St. John Paul II College of Davao</h3>
+                    <p data-translate="Education Text 3"><strong>Bachelor of Science in Information Technology (BSIT)</strong> | 2026–2027</p>
+                    <p data-translate="Education Text 4">Focused on data systems, technical support, and IT solutions — strengthening my ability to manage digital tools, organize information and optimize business processes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section fade">
+        <h2 data-translate="Work Experience">Work Experience</h2>
+        <div class="experience-grid">
+            <div class="exp-card">
+                <h3>Technical Support / Customer Service Representative</h3>
+                <p><em>VXI Global Holdings Company | June 2023 – December 2023</em></p>
+                <ul>
+                    <li data-translate="Exp1 Li1">Delivered prompt and effective solutions to client technical concerns.</li>
+                    <li data-translate="Exp1 Li2">Provided customer service via multiple channels (calls, chat, email).</li>
+                    <li data-translate="Exp1 Li3">Maintained a 95% customer satisfaction rating through active listening and empathy.</li>
+                </ul>
+            </div>
+            <div class="exp-card">
+                <h3>Customer Service Representative</h3>
+                <p><em>Flatworld Solutions | January 2024 – December 2025</em></p>
+                <ul>
+                    <li data-translate="Exp2 Li1">Handled account inquiries and issue resolutions efficiently.</li>
+                    <li data-translate="Exp2 Li2">Maintained accurate customer data and improved response time by 30%.</li>
+                    <li data-translate="Exp2 Li3">Collaborated with internal teams to ensure high-quality client experience.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section fade">
+        <h2 data-translate="Core Skills">Core Skills</h2>
+        <div class="skills-list">
+            <span data-translate="Skill1">Customer Service Excellence</span>
+            <span data-translate="Skill2">Email and Chat Management</span>
+            <span data-translate="Skill3">Administrative Support</span>
+            <span data-translate="Skill4">Data Entry and Reporting</span>
+            <span data-translate="Skill5">Calendar and Task Management</span>
+            <span data-translate="Skill6">Social Media Handling</span>
+            <span data-translate="Skill7">Document Organization</span>
+            <span data-translate="Skill8">Client Communication</span>
+            <span data-translate="Skill9">Research and Data Analysis</span>
+            <span data-translate="Skill10">CRM Tools & Tracking Systems</span>
+            <span data-translate="Skill11">Project Coordination</span>
+            <span data-translate="Skill12">Microsoft Office Suite</span>
+        </div>
+    </section>
+
+    <section id="tools" class="section fade">
+        <h2 data-translate="Tools">Tools</h2>
+        <div class="tools-grid">
+            <img src="images/Tools.1.png" alt="Microsoft Office">
+            <img src="images/Tools.2.png" alt="Google Workspace">
+            <img src="images/Tools.3.png" alt="Slack">
+            <img src="images/Tools.4.webp" alt="Zoom">
+            <img src="images/Tools.5.png" alt="Trello">
+            <img src="images/Tools.6.png" alt="Asana">
+            <img src="images/Tools.7.png" alt="ClickUp">
+            <img src="images/Tools.8.png" alt="Canva">
+            <img src="images/Tools.9.png" alt="Calendly">
+            <img src="images/Tools.10.png" alt="Dropbox">
+            <img src="images/Tools.11.png" alt="OneDrive">
+            <img src="images/Tools.12.png" alt="Google Drive">
+            <img src="images/Tools.13.png" alt="Meta Business Suite">
+            <img src="images/Tools.14.png" alt="Hootsuite">
+            <img src="images/Tools.15.png" alt="Airtable">
+            <img src="images/Tools.16.png" alt="HubSpot">
+            <img src="images/Tools.17.png" alt="Zoho CRM">
+        </div>
+    </section>
+
+    <section id="achievements" class="section fade">
+        <h2 data-translate="Achievements & Certifications">Achievements & Certifications</h2>
+        <ul>
+            <li data-translate="Ach1">Certified Customer Service Professional – VXI Training Program (2023)</li>
+            <li data-translate="Ach2">Certified Customer Service Professional – Flatworld Solutions Training Program (2024)</li>
+            <li data-translate="Ach3">Top Performer of the Month – Flatworld Solutions (2024-2025)</li>
+        </ul>
+    </section>
+
+    <section id="testimonials" class="section fade">
+        <h2 data-translate="Testimonials">Testimonials</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial active">
+                <p data-translate="Test1">"Karyll is reliable, detail-oriented, and professional. Her organizational skills helped our operations run smoothly every day."</p>
+                <strong>- Team Leader, VXI Global</strong>
+            </div>
+            <div class="testimonial">
+                <p data-translate="Test2">"Her efficiency and commitment to accuracy make her a valuable part of any team."</p>
+                <strong>- Supervisor, Flatworld Solutions</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="fade">
+        <h2 data-translate="Get in Touch">Get in Touch</h2> 
+        <p>Email: <a href="mailto:carsanolloise@gmail.com">carsanolloise@gmail.com</a></p>
+        <div class="socials">
+            <a href="https://www.instagram.com/kar_karyang" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/share/1FhFQ8RtY7/?mibextid=wwXIfr" target="_blank">Facebook</a>
+            <a href="https://www.tiktok.com/@karyll_04" target="_blank">TikTok</a>
+        </div>
+        <p>© 2025 Karyll Lloise C. Quiñones | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // ScrollReveal
+        ScrollReveal().reveal('.fade',{duration:1000,origin:'bottom',distance:'40px',delay:100,reset:true});
+
+        // =========================================================
+        // NEW: PARALLAX SCROLLING EFFECT
+        // =========================================================
+        const heroSection = document.getElementById('hero-section');
+        const profilePicContainer = document.getElementById('profile-pic-container');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.pageYOffset;
+            
+            // Effect 1: Hero background moves slower than the scroll (0.2 speed)
+            heroSection.style.transform = `translateY(${scrollPos * 0.25}px)`;
+            
+            // Effect 2: Profile picture moves slightly faster to create a lift effect (0.1 speed in opposite direction)
+            profilePicContainer.style.transform = `translateY(${scrollPos * -0.1}px)`;
+        });
+
+
+        // =========================================================
+        // EXISTING: NAVIGATION, DARK MODE, AND TRANSLATION LOGIC
+        // =========================================================
+
+        // Navbar active state logic
+        const sections=document.querySelectorAll('section');
+        const navLi=document.querySelectorAll('nav ul li a');
+        
+        // This array stores the original short English text for navigation links
+        const navLinkOriginalText = Array.from(navLi).map(a => ({
+            key: a.getAttribute('data-translate'),
+            text: a.textContent.trim() 
+        }));
+
+        window.addEventListener('scroll',()=>{
+            let current='';
+            sections.forEach(section=>{
+                const sectionTop=section.offsetTop-150;
+                const sectionHeight=section.clientHeight;
+                if(pageYOffset>=sectionTop && pageYOffset<sectionTop+sectionHeight){
+                    current=section.getAttribute('id');
+                }
+            });
+            navLi.forEach(li=>{
+                li.classList.remove('active');
+                if(li.getAttribute('href')===`#${current}`) li.classList.add('active');
+            });
+        });
+
+        // Hamburger menu logic
+        const menuToggle=document.querySelector('.menu-toggle');
+        const navUl=document.querySelector('nav ul');
+        const navBar = document.querySelector('nav');
+        
+        menuToggle.addEventListener('click',()=>{
+            // Toggle the 'active' class on the UL
+            navUl.classList.toggle('active');
+            // Toggle the 'menu-open' class on the NAV bar to change its layout
+            navBar.classList.toggle('menu-open');
+        });
+
+        // Dark Mode logic
+        const darkBtn=document.getElementById('darkModeToggle');
+        darkBtn.addEventListener('click',()=>{
+            document.body.classList.toggle('dark');
+        });
+
+        // Translation Data (from previous responses)
+        const translations={
+            en:{ 
+                "About Me":"About Me","About Me Text":"I am a highly motivated and results-oriented Virtual Assistant with strong experience in customer service, technical support, and administrative management. My focus is on providing efficient, organized, and detail-driven support to help businesses and entrepreneurs streamline operations and enhance productivity.","About Me Text 2":"I bring a blend of professionalism, time management, and creativity in executing administrative tasks, managing data, handling communications, and using modern business tools. I believe that quality support is the key to business growth and client satisfaction.","Education":"Education","Education Text 1":"STEM — Science, Technology, Engineering, and Mathematics | 2021–2022","Education Text 2":"Developed critical thinking, problem-solving, and analytical skills, which serve as the foundation for process-driven and technical virtual assistant work.","Education Text 3":"Bachelor of Science in Information Technology (BSIT) | 2026–2027","Education Text 4":"Focused on data systems, technical support, and IT solutions — strengthening my ability to manage digital tools, organize information and optimize business processes.","Work Experience":"Work Experience","Core Skills":"Core Skills","Tools":"Tools","Achievements & Certifications":"Achievements & Certifications","Ach1":"Certified Customer Service Professional – VXI Training Program (2023)","Ach2":"Certified Customer Service Professional – Flatworld Solutions Training Program (2024)","Ach3":"Top Performer of the Month – Flatworld Solutions (2024-2025)","Testimonials":"Testimonials","Test1":"\"Karyll is reliable, detail-oriented, and professional. Her organizational skills helped our operations run smoothly every day.\"","Test2":"\"Her efficiency and commitment to accuracy make her a valuable part of any team.\"","Get in Touch":"Get in Touch","Exp1 Li1":"Delivered prompt and effective solutions to client technical concerns.","Exp1 Li2":"Provided customer service via multiple channels (calls, chat, email).","Exp1 Li3":"Maintained a 95% customer satisfaction rating through active listening and empathy.","Exp2 Li1":"Handled account inquiries and issue resolutions efficiently.","Exp2 Li2":"Maintained accurate customer data and improved response time by 30%.","Exp2 Li3":"Collaborated with internal teams to ensure high-quality client experience.","Skill1":"Customer Service Excellence","Skill2":"Email and Chat Management","Skill3":"Administrative Support","Skill4":"Data Entry and Reporting","Skill5":"Calendar and Task Management","Skill6":"Social Media Handling","Skill7":"Document Organization","Skill8":"Client Communication","Skill9":"Research and Data Analysis","Skill10":"CRM Tools & Tracking Systems","Skill11":"Project Coordination","Skill12":"Microsoft Office Suite"}, 
+            zh:{ 
+                "About Me":"关于我","About Me Text":"我是一名高度积极和以结果为导向的虚拟助理，在客户服务、技术支持和行政管理方面拥有丰富经验。我的重点是提供高效、有条理、注重细节的支持，帮助企业和创业者优化运营并提升生产力。","About Me Text 2":"我在执行行政任务、管理数据、处理沟通和使用现代业务工具方面结合了专业性、时间管理和创造力。我相信高质量的支持是业务增长和客户满意度的关键。","Education":"教育背景","Education Text 1":"STEM — 科学、技术、工程和数学 | 2021–2022","Education Text 2":"培养了批判性思维、解决问题和分析能力，这为以流程为导向和技术的虚拟助理工作奠定了基础。","Education Text 3":"信息技术学士 (BSIT) | 2026–2027","Education Text 4":"专注于数据系统、技术支持和 IT 解决方案 — 加强了我管理数字工具、组织信息和优化业务流程的能力。","Work Experience":"工作经历","Core Skills":"核心技能","Tools":"工具","Achievements & Certifications":"成就与认证","Ach1":"客户服务专业认证 – VXI 培训计划 (2023)","Ach2":"客户服务专业认证 – Flatworld Solutions 培训计划 (2024)","Ach3":"月度最佳员工 – Flatworld Solutions (2024-2025)","Testimonials":"客户评价","Test1":"“Karyll 可靠、注重细节且专业。她的组织能力帮助我们的运营每天顺利进行。”","Test2":"“她的高效和对准确性的承诺使她成为团队中宝贵的一员。”","Get in Touch":"联系我们","Exp1 Li1":"为客户技术问题提供及时有效的解决方案。","Exp1 Li2":"通过多渠道（电话、聊天、电子邮件）提供客户服务。","Exp1 Li3":"通过积极倾听和同理心保持95%的客户满意度。","Exp2 Li1":"高效处理账户查询和问题解决。","Exp2 Li2":"保持准确的客户数据，将响应时间提高30%。","Exp2 Li3":"与内部团队协作，确保高质量的客户体验。","Skill1":"卓越的客户服务","Skill2":"电子邮件和聊天管理","Skill3":"行政支持","Skill4":"数据输入和报告","Skill5":"日历和任务管理","Skill6":"社交媒体管理","Skill7":"文档整理","Skill8":"客户沟通","Skill9":"研究和数据分析","Skill10":"CRM工具和跟踪系统","Skill11":"项目协调","Skill12":"Microsoft Office 套件"}, 
+            es:{ 
+                "About Me":"Sobre mí","About Me Text":"Soy un asistente virtual altamente motivado y orientado a resultados con gran experiencia en servicio al cliente, soporte técnico y gestión administrativa. Mi enfoque está en proporcionar soporte eficiente, organizado y detallado para ayudar a las empresas y emprendedores a optimizar operaciones y aumentar la productividad.","About Me Text 2":"Aporto una combinación de profesionalismo, gestión del tiempo y creatividad en la ejecución de tareas administrativas, gestión de datos, comunicación y uso de herramientas modernas de negocio. Creo que un soporte de calidad es clave para el crecimiento empresarial y la satisfacción del cliente.","Education":"Educación","Education Text 1":"STEM — Ciencia, Tecnología, Ingeniería y Matemáticas | 2021–2022","Education Text 2":"Desarrolló habilidades de pensamiento crítico, resolución de problemas y análisis, que sirven como base para el trabajo de asistente virtual técnico y orientado a procesos.","Education Text 3":"Licenciatura en Ciencias de la Información (BSIT) | 2026–2027","Education Text 4":"Se centró en sistemas de datos, soporte técnico y soluciones de TI, fortaleciendo mi capacidad para gestionar herramientas digitales, organizar información y optimizar procesos empresariales.","Work Experience":"Experiencia laboral","Core Skills":"Habilidades principales","Tools":"Herramientas","Achievements & Certifications":"Logros y certificaciones","Ach1":"Profesional certificado en servicio al cliente – Programa de capacitación VXI (2023)","Ach2":"Profesional certificado en servicio al cliente – Programa de capacitación Flatworld Solutions (2024)","Ach3":"Empleado del mes – Flatworld Solutions (2024-2025)","Testimonials":"Testimonios","Test1":"“Karyll es confiable, detallista y profesional. Sus habilidades organizativas ayudaron a que nuestras operaciones funcionaran sin problemas todos los días.”","Test2":"“Su eficiencia y compromiso con la precisión la convierten en una parte valiosa de cualquier equipo.”","Get in Touch":"Contacto","Exp1 Li1":"Proporcionó soluciones rápidas y efectivas a problemas técnicos de los clientes.","Exp1 Li2":"Proporcionó atención al cliente a través de múltiples canales (llamadas, chat, correo electrónico).","Exp1 Li3":"Mantuvo un 95% de satisfacción del cliente mediante escucha activa y empatía.","Exp2 Li1":"Gestionó consultas de cuentas y resoluciones de problemas de manera eficiente.","Exp2 Li2":"Mantuvo datos precisos de clientes y mejoró el tiempo de respuesta en un 30%.","Exp2 Li3":"Colaboró con equipos internos para garantizar una experiencia de cliente de alta calidad.","Skill1":"Excelencia en atención al cliente","Skill2":"Gestión de correo electrónico y chat","Skill3":"Soporte administrativo","Skill4":"Entrada de datos e informes","Skill5":"Gestión de calendario y tareas","Skill6":"Gestión de redes sociales","Skill7":"Documentación","Skill8":"Comunicación con clientes","Skill9":"Investigación y análisis de datos","Skill10":"Herramientas CRM y sistemas de seguimiento","Skill11":"Project Coordination","Skill12":"Microsoft Office Suite"}, 
+            fr:{ 
+                "About Me":"À propos de moi","About Me Text":"Je suis un assistant virtuel très motivé et axé sur les résultats, avec une solide expérience en service client, support technique et gestion administrative. Mon objectif est de fournir un support efficace, organisé et axé sur les détails pour aider les entreprises et les entrepreneurs à rationaliser leurs opérations et à améliorer la productivité.","About Me Text 2":"J'apporte un mélange de professionnalisme, de gestion du temps et de créativité dans l'exécution des tâches administratives, la gestion des données, la communication et l'utilisation des outils commerciaux modernes. Je crois qu'un support de qualité est la clé de la croissance des entreprises et de la satisfaction des clients.","Education":"Éducation","Education Text 1":"STEM — Science, Technologie, Ingénierie et Mathématiques | 2021–2022","Education Text 2":"Développé la pensée critique, la résolution de problèmes et les compétences analytiques, qui servent de base au travail d'assistant virtuel technique et axé sur les processus.","Education Text 3":"Licence en sciences de l'information (BSIT) | 2026–2027","Education Text 4":"Axé sur les systèmes de données, le support technique et les solutions informatiques, renforçant ma capacité à gérer les outils numériques, organiser l'information et optimiser les processus métier.","Work Experience":"Expérience professionnelle","Core Skills":"Compétences clés","Tools":"Outils","Achievements & Certifications":"Réalisations & Certifications","Ach1":"Professionnel certifié en service client – Programme de formation VXI (2023)","Ach2":"Professionnel certifié en service client – Programme de formation Flatworld Solutions (2024)","Ach3":"Meilleur employé du mois – Flatworld Solutions (2024-2025)","Testimonials":"Témoignages","Test1":"\"Karyll est fiable, organisée et professionnelle. Ses compétences organisationnelles ont permis à nos opérations de fonctionner sans problème chaque jour.\"","Test2":"\"Son efficacité et son engagement envers la précision font d'elle un élément précieux de toute équipe.\"","Get in Touch":"Contactez-moi","Exp1 Li1":"Fournit des solutions rapides et efficaces aux problèmes techniques des clients.","Exp1 Li2":"Assure le service client via plusieurs canaux (appels, chat, email).","Exp1 Li3":"Maintient un taux de satisfaction client de 95% grâce à l'écoute active et à l'empathie.","Exp2 Li1":"Gère efficacement les demandes de comptes et la résolution des problèmes.","Exp2 Li2":"Maintient des données clients précises et améliore le temps de réponse de 30%.","Exp2 Li3":"Collabore avec les équipes internes pour garantir une expérience client de haute qualité.","Skill1":"Excellence du service client","Skill2":"Gestion des emails et du chat","Skill3":"Support administratif","Skill4":"Saisie de données et rapports","Skill5":"Gestion du calendrier et des tâches","Skill6":"Gestion des réseaux sociaux","Skill7":"Document Organisation","Skill8":"Communication client","Skill9":"Recherche et analyse de données","Skill10":"Outils CRM & systèmes de suivi","Skill11":"Project Coordination","Skill12":"Suite Microsoft Office"}, 
+            th:{ 
+                "About Me":"เกี่ยวกับฉัน","About Me Text":"ฉันเป็นผู้ช่วยเสมือนที่มีแรงจูงใจสูงและมุ่งเน้นผลลัพธ์ มีประสบการณ์ด้านบริการลูกค้า การสนับสนุนทางเทคนิค และการจัดการด้านธุรการอย่างแข็งแกร่ง จุดเน้นของฉันคือการให้การสนับสนุนที่มีประสิทธิภาพ เป็นระเบียบ และละเอียดเพื่อช่วยให้ธุรกิจและผู้ประกอบการปรับปรุงกระบวนการและเพิ่มประสิทธิภาพการทำงาน","About Me Text 2":"ฉันนำความเป็นมืออาชีพ การจัดการเวลา และความคิดสร้างสรรค์มาใช้ในการดำเนินงานด้านธุรการ การจัดการข้อมูล การสื่อสาร และการใช้เครื่องมือธุรกิจสมัยใหม่ ฉันเชื่อว่าการสนับสนุนคุณภาพเป็นกุญแจสู่การเติบโตของธุรกิจและความพึงพอใจของลูกค้า","Education":"การศึกษา","Education Text 1":"STEM — วิทยาศาสตร์ เทคโนโลยี วิศวกรรม และคณิตศาสตร์ | 2021–2022","Education Text 2":"พัฒนาทักษะการคิดเชิงวิพากษ์ การแก้ปัญหา และการวิเคราะห์ ซึ่งเป็นพื้นฐานสำหรับงานผู้ช่วยเสมือนที่มุ่งเน้นกระบวนการและเทคนิค","Education Text 3":"ปริญญาตรีวิทยาการคอมพิวเตอร์ (BSIT) | 2026–2027","Education Text 4":"เน้นระบบข้อมูล การสนับสนุนทางเทคนิค และโซลูชัน IT — เสริมสร้างความสามารถในการจัดการเครื่องมือดิจิทัล การจัดระเบียบข้อมูล และปรับปรุงกระบวนการธุรกิจ","Work Experience":"ประสบการณ์การทำงาน","Core Skills":"ทักษะหลัก","Tools":"เครื่องมือ","Achievements & Certifications":"ความสำเร็จ & ใบรับรอง","Ach1":"ผู้เชี่ยวชาญบริการลูกค้า – โปรแกรมฝึกอบรม VXI (2023)","Ach2":"ผู้เชี่ยวชาญบริการลูกค้า – โปรแกรมฝึกอบรม Flatworld Solutions (2024)","Ach3":"พนักงานดีเด่นประจำเดือน – Flatworld Solutions (2024-2025)","Testimonials":"คำรับรอง","Test1":"“Karyll น่าเชื่อถือ มีความละเอียดรอบคอบ และเป็นมืออาชีพ ทักษะการจัดระเบียบของเธอช่วยให้การดำเนินงานของเราราบรื่นทุกวัน.”","Test2":"“ความมีประสิทธิภาพและความมุ่งมั่นต่อความถูกต้องทำให้เธอเป็นส่วนสำคัญของทีม.”","Get in Touch":"ติดต่อเรา"}
+        };
+
+        // Translation logic
+        const languageSelect=document.getElementById('languageSelect');
+        languageSelect.addEventListener('change',()=>{
+            const lang=languageSelect.value;
+            
+            document.querySelectorAll('[data-translate]').forEach(el=>{
+                const key=el.getAttribute('data-translate');
+                const translation = translations[lang][key];
+
+                if (lang === 'en' && el.closest('nav a')) {
+                    // If language is English and it's a navbar link, use the stored original short text
+                    const originalItem = navLinkOriginalText.find(item => item.key === key);
+                    if (originalItem) {
+                        el.textContent = originalItem.text;
+                    }
+                } else if (translation) {
+                    // For all other languages and non-nav elements, use the full translation string
+                    el.textContent = translation;
+                }
+            });
+        });
+
+        // Testimonial Carousel
+        let testimonialIndex=0;
+        const testimonials=document.querySelectorAll('.testimonial');
+        setInterval(()=>{
+            testimonials.forEach(t=>t.classList.remove('active'));
+            testimonialIndex=(testimonialIndex+1)%testimonials.length;
+            testimonials[testimonialIndex].classList.add('active');
+        },5000);
+    </script>
+</body>
+</html>
